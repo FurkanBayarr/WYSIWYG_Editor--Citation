@@ -28,4 +28,17 @@ return [
     '@ckeditor/ckeditor5-build-classic' => [
         'version' => '44.3.0',
     ],
+    'bootstrap' => [
+        'version' => '5.3.7',
+    ],
+    'dompurify' => [
+        'version' => '3.2.6',
+    ],
+    '@popperjs/core' => [
+        'version' => '2.11.8',
+    ],
+    'bootstrap/dist/css/bootstrap.min.css' => [
+        'version' => '5.3.7',
+        'type' => 'css',
+    ],
 ];
