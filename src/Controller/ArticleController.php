@@ -16,7 +16,7 @@ class ArticleController extends AbstractController
         $articleData = [
             'id' => 'icyer2025',
             'type' => 'article-journal',
-            'title' => 'THOMAS HOBBES VE JOHN LOCKE DÜŞÜNCESİNDE EGEMENLİĞİN ORTAYA ÇIKIŞI VE NİTELİĞİ',
+            'title' => 'Thomas Hobbes ve John Locke düşüncesinde egemenliğin ortaya çıkışı ve niteliği',
             'author' => [
                 ['family' => 'İçyer', 'given' => 'Mehmet']
             ],
