@@ -25,4 +25,7 @@ return [
     '@hotwired/turbo' => [
         'version' => '7.3.0',
     ],
+    '@ckeditor/ckeditor5-build-classic' => [
+        'version' => '44.3.0',
+    ],
 ];
