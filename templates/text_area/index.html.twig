@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kaynak Göster{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# JavaScript tabanlı atıf oluşturucu kütüphanesini CDN'den yüklüyoruz #}
+    <script src="https://cdn.jsdelivr.net/npm/citeproc@2.4.62/citeproc.js"></script>
+{% endblock %}
+
+{% block body %}
+    <div class="citation-container">
+        <h2>Kaynak Göster</h2>
+
+        {# --- STIMULUS CONTROLLER --- #}
+        {# Controller'a işleyeceği veriyi data attribute ile aktarıyoruz #}
+        <div
+            {{ stimulus_controller('citation-generator') }}
+            data-citation-generator-data-value="{{ article_data_json }}"
+        >
+            {# JavaScript bu tabloyu dinamik olarak dolduracak #}
+            <table class="citation-table">
+                <tbody data-citation-generator-target="output">
+                {# Yükleniyor... göstergesi #}
+                <tr>
+                    <td colspan="3" style="text-align: center; padding: 2rem;">
+                        Atıflar oluşturuluyor...
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {# Sayfaya özel stiller #}
+    <style>
+        .citation-container { max-width: 800px; margin: 2rem auto; font-family: sans-serif; }
+        .citation-table { width: 100%; border-collapse: collapse; }
+        .citation-table td { padding: 12px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .style-name { font-weight: bold; width: 100px; }
+        .citation-text { font-size: 0.95em; line-height: 1.5; }
+        .copy-action { width: 40px; text-align: center; }
+        .copy-button { background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px; border-radius: 4px; }
+        .copy-button:hover { background: #f0f0f0; }
+        .copy-button.copied { border-color: green; color: green; }
+    </style>
+{% endblock %}
