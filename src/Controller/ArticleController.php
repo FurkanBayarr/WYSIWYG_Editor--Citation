@@ -24,6 +24,7 @@ class ArticleController extends AbstractController
                 'date-parts' => [[2025, 6, 1]]
             ],
             'container-title' => 'Ekonomi Yönetim Politika',
+            'container-title-short' => 'Ekon Yonet Polit',
             'volume' => '3',
             'issue' => '1',
             'page' => '1-15'

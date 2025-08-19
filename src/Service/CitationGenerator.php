@@ -45,12 +45,21 @@ class CitationGenerator
             }
 
             try {
-                $citeProc = new CiteProc($cslFileContent);
+                $citeProc = new CiteProc($cslFileContent,'tr-TR');
 
                 $jsonData = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $processedData = json_decode($jsonData);
 
-                $citations[$name] = $citeProc->render([$processedData], 'bibliography');
+                // 1. Kütüphaneden ham ve div'lerle bölünmüş çıktıyı al
+                $rawCitation = $citeProc->render([$processedData], 'bibliography');
+
+                // 2. strip_tags fonksiyonu ile <i> etiketi DIŞINDAKİ tüm HTML etiketlerini temizle.
+                // Bu, gereksiz <div>'leri kaldırır ama italikleri korur.
+                $cleanedCitation = strip_tags($rawCitation, '<i>');
+
+                // 3. Temizlenmiş ve tek satır halindeki çıktıyı diziye ata
+                $citations[$name] = $cleanedCitation;
+
 
             } catch (\Throwable $e) {
                 $citations[$name] = "Kütüphane Hatası (" . get_class($e) . "): " . $e->getMessage();
