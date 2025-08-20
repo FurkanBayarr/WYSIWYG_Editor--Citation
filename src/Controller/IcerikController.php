@@ -24,7 +24,6 @@ class IcerikController extends AbstractController
             //dd($icerik); // Bu satırı kaldırabilirsiniz, sadece içeriği görmek için ekledim
             $entityManager->flush();
 
-            $this->addFlash('success', 'İçerik başarıyla kaydedildi!');
 
             return $this->redirectToRoute('app_icerik_show', ['id' => $icerik->getId()]);
         }

@@ -15,16 +15,6 @@
 </head>
 <body>
 {% block body %}
-    <h1>CKEditor 5 Resim Yükleme ve Kaydetme</h1>
-
-    {# === YENİ: FLASH MESAJLARI GÖSTERMEK İÇİN === #}
-    {% for label, messages in app.flashes %}
-        {% for message in messages %}
-            <div class="flash-{{ label }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endfor %}
 
     {# === YENİ: FORM BAŞLANGICI === #}
     {{ form_start(form, {'attr': {'id': 'icerik-form'}}) }}
