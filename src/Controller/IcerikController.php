@@ -28,7 +28,7 @@ class IcerikController extends AbstractController
         }
 
         return $this->render('icerik/index.html.twig', [ // twig dosya adını güncelledim
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
