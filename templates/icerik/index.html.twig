@@ -28,11 +28,11 @@
 
     {# === YENİ: FORM BAŞLANGICI === #}
     {{ form_start(form, {'attr': {'id': 'icerik-form'}}) }}
+    {{ form_errors(form) }}
 
     <div class="container">
         <div class="editor-section">
             <h2>Editör</h2>
-            {# BU SİZİN MEVCUT EDİTÖR DIV'İNİZ, OLDUĞU GİBİ KALIYOR #}
             <div id="editor">
                 <p></p>
             </div>
@@ -51,9 +51,6 @@
     {{ form_end(form) }}
 
 {% endblock %}
-
-
-
 
 
 

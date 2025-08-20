@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\IcerikRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: IcerikRepository::class)]
 class Icerik
@@ -14,7 +15,8 @@ class Icerik
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT,nullable: false )]
+    #[Assert\NotBlank(message: 'İçerik alanı boş bırakılamaz.')]
     private ?string $govde = null;
 
     public function getGovde(): ?string

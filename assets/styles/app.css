@@ -62,3 +62,22 @@ h2 {
 .ck-powered-by {
     display: none;
 }
+.icerik-govdesi img {
+    /* Resmin en fazla, içinde bulunduğu alanın genişliği kadar olmasını sağlar. */
+    /* Bu, resimlerin taşıp sayfa düzenini bozmasını engeller. */
+    max-width: 100%;
+
+    /* Genişlik değiştikçe oranın bozulmaması için yüksekliği otomatik ayarlar. */
+    height: auto;
+
+    /* Resmi ortalamak ve diğer elementlerden ayırmak için */
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+
+    /* Görsel bir dokunuş için köşeleri hafif yuvarlatır */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
