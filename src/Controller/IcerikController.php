@@ -21,7 +21,6 @@ class IcerikController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($icerik);
-
             $entityManager->flush();
 
 
@@ -32,7 +31,7 @@ class IcerikController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-    // === YENİ METOT ===
+
     #[Route('/icerik/{id}', name: 'app_icerik_show', requirements: ['id' => '\d+'])]
     public function show(Icerik $icerik): Response
     {

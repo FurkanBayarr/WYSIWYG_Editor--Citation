@@ -1,19 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>{% block title %}CKEditor 5 İçerik Kaydetme{% endblock %}</title>
-    {% block stylesheets %}
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ckeditor5/39.0.2/ckeditor.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.5/purify.min.js"></script>
-    {% endblock %}
+{% extends 'base.html.twig' %}
+
+{% block title %}İçerik Kaydet{% endblock %}
+
+
 
     {% block javascripts %}
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/ckeditor5/39.0.2/ckeditor.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.5/purify.min.js"></script>
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
 
-</head>
-<body>
 {% block body %}
 
     {# === YENİ: FORM BAŞLANGICI === #}
@@ -24,17 +20,13 @@
         <div class="editor-section">
             <h2>Editör</h2>
             <div id="editor">
-                <p></p>
             </div>
         </div>
 
     </div>
 
-    {# === YENİ: GİZLİ FORUM ALANI === #}
-    {# Bu alan görünmeyecek ama veriyi taşıyacak. 'display: none' ile de gizleyebilirsiniz. #}
     {{ form_widget(form.govde) }}
 
-    {# === YENİ: KAYDET BUTONU === #}
     <button type="submit" class="btn btn-primary" style="margin-top: 20px;">İçeriği Kaydet</button>
 
     {# === YENİ: FORM SONU === #}
@@ -44,5 +36,3 @@
 
 
 
-</body>
-</html>
