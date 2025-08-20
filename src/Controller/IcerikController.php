@@ -8,33 +8,42 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Annotation\Route;
 
 class IcerikController extends AbstractController
 {
-    #[Route('/icerik', name: 'app_icerik')]
-    public function index(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/icerik/yeni', name: 'app_icerik_new',methods: ['GET','POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $icerik = new Icerik();
         $form = $this->createForm(IcerikType::class, $icerik);
-
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Form gönderildiğinde işlem yapılacak
             $entityManager->persist($icerik);
+            //dd($icerik); // Bu satırı kaldırabilirsiniz, sadece içeriği görmek için ekledim
             $entityManager->flush();
 
-            // Başarı mesajı ekle
             $this->addFlash('success', 'İçerik başarıyla kaydedildi!');
 
-            // Sayfayı yenile veya başka bir sayfaya yönlendir
-            return $this->redirectToRoute('app_icerik');
+            return $this->redirectToRoute('app_icerik_show', ['id' => $icerik->getId()]);
         }
 
-        return $this->render('editor/index.html.twig', [
-            'controller_name' => 'IcerikController',
+        return $this->render('icerik/index.html.twig', [ // twig dosya adını güncelledim
             'form' => $form->createView(),
+        ]);
+    }
+    // === YENİ METOT ===
+    #[Route('/icerik/{id}', name: 'app_icerik_show', requirements: ['id' => '\d+'])]
+    public function show(Icerik $icerik): Response
+    {
+        // Symfony'nin "ParamConverter" özelliği sayesinde,
+        // Route'daki {id} ile eşleşen Icerik nesnesini otomatik olarak bulur ve
+        // fonksiyona parametre olarak verir.
+        // Eğer o ID'ye sahip bir içerik yoksa, otomatik olarak 404 "Sayfa Bulunamadı" hatası verir.
+
+        return $this->render('icerik/show.html.twig', [
+            'icerik' => $icerik,
         ]);
     }
 }

@@ -1,15 +1,4 @@
-#editor {
-    min-height: 200px;
-    background: #fff;
-    border: 1px solid #ddd;
-    padding: 10px;
-}
-#preview {
-    margin-top: 20px;
-    border: 1px solid #ddd;
-    padding: 15px;
-    background: #f9f9f9;
-}
+
 body {
     font-family: Arial, sans-serif;
     max-width: 1200px;
@@ -23,14 +12,9 @@ body {
     gap: 20px;
     margin-top: 20px;
 }
-.editor-section, .preview-section {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
+
 #editor {
-    min-height: 300px;
+    min-height: 500px;
     border: 1px solid #ddd;
 }
 #preview {
@@ -60,7 +44,6 @@ h1 {
 }
 h2 {
     color: #555;
-    border-bottom: 2px solid #007bff;
     padding-bottom: 5px;
 }
 
@@ -75,4 +58,7 @@ h2 {
     height: auto;
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.ck-powered-by {
+    display: none;
 }

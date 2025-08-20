@@ -33,7 +33,7 @@ services:
             POSTGRES_PASSWORD: frkn1928374650
             POSTGRES_DB: deneme
         ports:
-            - "5433:5432"
+            - "5432:5432"
         volumes:
             - postgres_data:/var/lib/postgresql/data
 
