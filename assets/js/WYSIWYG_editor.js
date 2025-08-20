@@ -65,7 +65,7 @@ const initializeEditorPage = () => {
 
             // Araç çubuğu
             toolbar: {
-                items: [ 'heading', '|', 'bold', 'italic', 'underline', '|', 'link', '|', 'bulletedList', 'numberedList', '|', 'imageUpload', 'imageInsert', '|', 'undo', 'redo' ]
+                items: [ 'heading', '|', 'bold', 'italic', '|', 'link', '|', 'bulletedList', 'numberedList', '|', 'imageUpload', '|', 'undo', 'redo' ]
             },
 
             // Resim yapılandırması

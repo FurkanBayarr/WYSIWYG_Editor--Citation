@@ -21,7 +21,7 @@ class IcerikController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($icerik);
-            //dd($icerik); // Bu satırı kaldırabilirsiniz, sadece içeriği görmek için ekledim
+
             $entityManager->flush();
 
 
