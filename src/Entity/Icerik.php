@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 // ...
+use App\Repository\IcerikRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -35,6 +36,5 @@ class Icerik
     {
         $this->id = $id;
     }
-
 
 }
