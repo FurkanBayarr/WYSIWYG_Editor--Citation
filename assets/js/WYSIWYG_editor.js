@@ -70,13 +70,8 @@ const initializeEditorPage = () => {
 
             // Resim yapılandırması
             image: {
-                toolbar: [ 'imageTextAlternative', '|', 'imageStyle:inline', 'imageStyle:wrapText', 'imageStyle:breakText', '|', 'resizeImage' ],
-                styles: [ 'full', 'alignLeft', 'alignRight', 'alignCenter' ],
-                resizeOptions: [
-                    { name: 'resizeImage:original', label: 'Original', value: null },
-                    { name: 'resizeImage:50', label: '50%', value: '50' },
-                    { name: 'resizeImage:75', label: '75%', value: '75' }
-                ]
+                toolbar: [ 'imageTextAlternative', '|', 'imageStyle:inline', 'imageStyle:wrapText', 'imageStyle:breakText'],
+
             },
 
             // Heading yapılandırması

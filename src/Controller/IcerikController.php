@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class IcerikController extends AbstractController
 {
-    private $purifier;
+    private HTMLPurifier $purifier;
 
 
     public function __construct(HTMLPurifier $defaultPurifier)
@@ -32,7 +32,7 @@ class IcerikController extends AbstractController
 
 
             $dirtyHtml = $icerik->getGovde();
-            $cleanHtml = $this->purifier->purify($dirtyHtml); // Yeni yapılandırmamızla temizleyecek
+            $cleanHtml = $this->purifier->purify($dirtyHtml);
             $icerik->setGovde($cleanHtml);
 
             $entityManager->persist($icerik);
