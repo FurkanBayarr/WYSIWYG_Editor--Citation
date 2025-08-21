@@ -1,21 +1,21 @@
+# config/packages/exercise_html_purifier.yaml
+
 exercise_html_purifier:
+    # Bu üst seviye ayar varsayılan olarak kalabilir, dokunmanıza gerek yok.
     default_cache_serializer_path: '%kernel.cache_dir%/htmlpurifier'
 
     html_profiles:
         default:
+            # === EKSİK OLAN ANAHTAR BUYDU ===
+            # Tüm HTML Purifier ayarları bu 'config' anahtarının altında olmalı.
             config:
-                # the charset used by the original contents
                 Core.Encoding: 'UTF-8'
-                # full configuration reference: http://htmlpurifier.org/live/configdoc/plain.html
-
-# Read the https://github.com/Exercise/HTMLPurifierBundle/blob/master/README.md file
-# to know how to whitelist elements
-
-#            # whitelist attributes by tag
-#            attributes: []
-
-#            # whitelist elements by name
-#            elements: []
-
-#            # list of elements that cannot have attributes
-#            blank_elements: []
+                HTML.Doctype: 'HTML 4.01 Transitional'
+                URI.AllowedSchemes:
+                    http: true
+                    https: true
+                    mailto: true
+                    ftp: true
+                    nntp: true
+                    news: true
+                    data: true # Base64 resimler için gerekli olan ayar

@@ -25,6 +25,7 @@ class IcerikType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Icerik::class,
+            // CSRF korumasını devre dışı bırakıyoruz
         ]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Icerik;
 use App\Form\IcerikType;
 use Doctrine\ORM\EntityManagerInterface;
+use HTMLPurifier; // Modern ve doğru 'use' ifadesi
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,7 +13,15 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class IcerikController extends AbstractController
 {
-    #[Route('/icerik/yeni', name: 'app_icerik_new',methods: ['GET','POST'])]
+    private $purifier;
+
+
+    public function __construct(HTMLPurifier $defaultPurifier)
+    {
+        $this->purifier = $defaultPurifier;
+    }
+
+    #[Route('/icerik/yeni', name: 'app_icerik_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $icerik = new Icerik();
@@ -20,28 +29,31 @@ class IcerikController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
+
+            $dirtyHtml = $icerik->getGovde();
+            $cleanHtml = $this->purifier->purify($dirtyHtml); // Yeni yapılandırmamızla temizleyecek
+            $icerik->setGovde($cleanHtml);
+
             $entityManager->persist($icerik);
             $entityManager->flush();
 
+            $this->addFlash('success', 'İçerik başarıyla kaydedildi!');
 
             return $this->redirectToRoute('app_icerik_show', ['id' => $icerik->getId()]);
         }
 
-        return $this->render('icerik/index.html.twig', [ // twig dosya adını güncelledim
-            'form' => $form,
+        return $this->render('icerik/index.html.twig', [
+            'form' => $form->createView(), // .createView() kullanmak en iyi pratiktir
         ]);
     }
 
-    #[Route('/icerik/{id}', name: 'app_icerik_show', requirements: ['id' => '\d+'])]
+    #[Route('/icerik/{id}', name: 'app_icerik_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(Icerik $icerik): Response
     {
-        // Symfony'nin "ParamConverter" özelliği sayesinde,
-        // Route'daki {id} ile eşleşen Icerik nesnesini otomatik olarak bulur ve
-        // fonksiyona parametre olarak verir.
-        // Eğer o ID'ye sahip bir içerik yoksa, otomatik olarak 404 "Sayfa Bulunamadı" hatası verir.
-
         return $this->render('icerik/show.html.twig', [
             'icerik' => $icerik,
+
         ]);
     }
 }

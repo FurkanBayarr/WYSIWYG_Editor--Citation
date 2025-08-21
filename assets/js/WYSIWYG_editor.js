@@ -147,3 +147,5 @@ const initializeEditorPage = () => {
 // Ana fonksiyonumuzu 'turbo:load' olayına bağlıyoruz
 // Bu satır, sayfa her yüklendiğinde (tam yükleme veya Turbo ile) initializeEditorPage fonksiyonunu çalıştırır.
 document.addEventListener('turbo:load', initializeEditorPage);
+
+
