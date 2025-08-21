@@ -1,19 +1,11 @@
-{# templates/icerik/show.html.twig #}
 {% extends 'base.html.twig' %}
 
 {% block title %}İçerik Detayı{% endblock %}
 
-{% block stylesheets %}
-    {{ parent() }} {# Varsa base.html.twig'deki stilleri dahil eder #}
-
-{% endblock %}
-
-
 {% block body %}
-    <div class="container" style="margin-top: 20px;">
+    <div class="container">
         <h1>İçerik Detayı (ID: {{ icerik.id }})</h1>
 
-        {# === DEĞİŞİKLİK: article etiketine class ekledik === #}
         <article class="icerik-govdesi">
             {{ icerik.govde|raw }}
         </article>

@@ -1,7 +1,7 @@
 // assets/app.js
 
-// Custom Upload Adapter - Base64 için
-// Bu yardımcı class ve fonksiyonlar dosyanın en üstünde tanımlanır ve değişmez.
+// Custom Upload Adapter for Base64
+// These helper classes and functions are defined at the top of the file and do not change.
 class Base64UploadAdapter {
     constructor(loader) {
         this.loader = loader;
@@ -12,12 +12,12 @@ class Base64UploadAdapter {
             .then(file => new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = function() { resolve({ default: reader.result }); };
-                reader.onerror = function() { reject('Dosya okunamadı!'); };
+                reader.onerror = function() { reject('Could not read the file!'); };
                 reader.readAsDataURL(file);
             }));
     }
 
-    abort() { /* Upload iptal etme işlemi */ }
+    abort() { /* Abort the upload process */ }
 }
 
 function Base64UploadAdapterPlugin(editor) {
@@ -26,7 +26,7 @@ function Base64UploadAdapterPlugin(editor) {
     };
 }
 
-// Status mesajı gösterme fonksiyonu
+// Function to show a status message
 function showStatus(message, type = 'success') {
     const statusDiv = document.getElementById('status-message');
     if (!statusDiv) return;
@@ -39,42 +39,42 @@ function showStatus(message, type = 'success') {
 }
 
 
-// Editör ve formla ilgili tüm kodları bu ana fonksiyona taşıyoruz
+// We are moving all code related to the editor and form into this main function
 const initializeEditorPage = () => {
     const editorElement = document.querySelector('#editor');
 
-    // Eğer sayfada #editor elementi yoksa, hiçbir şey yapma.
+    // If the #editor element doesn't exist on the page, do nothing.
     if (!editorElement) {
         return;
     }
 
-    // Turbo ile geri dönüldüğünde hatayı önlemek için, eğer element üzerinde
-    // zaten bir CKEditor varsa, yenisini oluşturmadan önce eskisini yok et.
+    // To prevent errors when navigating back with Turbo, if an editor instance
+    // already exists on the element, destroy the old one before creating a new one.
     if (editorElement.ckeditorInstance) {
         editorElement.ckeditorInstance.destroy().catch(error => {
-            console.error("Mevcut editör yok edilirken hata oluştu:", error);
+            console.error("Error occurred while destroying the existing editor:", error);
         });
         editorElement.ckeditorInstance = null;
     }
 
-    // CKEditor başlatma
+    // Initialize CKEditor
     ClassicEditor
         .create(editorElement, {
-            // Eklentiler
+            // Plugins
             extraPlugins: [Base64UploadAdapterPlugin],
 
-            // Araç çubuğu
+            // Toolbar
             toolbar: {
                 items: [ 'heading', '|', 'bold', 'italic', '|', 'link', '|', 'bulletedList', 'numberedList', '|', 'imageUpload', '|', 'undo', 'redo' ]
             },
 
-            // Resim yapılandırması
+            // Image configuration
             image: {
                 toolbar: [ 'imageTextAlternative', '|', 'imageStyle:inline', 'imageStyle:wrapText', 'imageStyle:breakText'],
 
             },
 
-            // Heading yapılandırması
+            // Heading configuration
             heading: {
                 options: [
                     { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
@@ -85,43 +85,43 @@ const initializeEditorPage = () => {
             }
         })
         .then(editor => {
-            // Editör nesnesini daha sonra erişebilmek için doğrudan DOM elementine kaydediyoruz.
+            // We save the editor object directly to the DOM element for later access.
             editorElement.ckeditorInstance = editor;
 
-            console.log('Editor başarıyla başlatıldı:', editor);
-            showStatus('✅ CKEditor başarıyla yüklendi! Resim yükleme hazır.', 'success');
+            console.log('Editor successfully initialized:', editor);
+            showStatus('✅ CKEditor successfully loaded! Image upload is ready.', 'success');
 
-            // Olay dinleyicileriniz...
-            editor.plugins.get('FileRepository').on('uploaded', () => showStatus('✅ Resim başarıyla yüklendi!', 'success'));
-            editor.plugins.get('FileRepository').on('error', (evt, data) => showStatus('❌ Resim yüklenirken hata oluştu: ' + data.message, 'error'));
+            // Your event listeners...
+            editor.plugins.get('FileRepository').on('uploaded', () => showStatus('✅ Image successfully uploaded!', 'success'));
+            editor.plugins.get('FileRepository').on('error', (evt, data) => showStatus('❌ Error during image upload: ' + data.message, 'error'));
 
         })
         .catch(error => {
-            console.error('Editor başlatma hatası:', error);
-            showStatus('❌ Editor başlatılamadı: ' + error.message, 'error');
+            console.error('Editor initialization error:', error);
+            showStatus('❌ Could not initialize editor: ' + error.message, 'error');
         });
 
-    // Form gönderme olayını yakalama
+    // Capture the form submission event
     const form = document.getElementById('icerik-form');
     if (form) {
         const handleFormSubmit = function(event) {
-            // Editör nesnesini DOM elementinden al
+            // Get the editor instance from the DOM element
             const editorInstance = editorElement.ckeditorInstance;
             if (editorInstance) {
-                // 1. CKEditor'den ham HTML verisini al
+                // 1. Get the raw HTML data from CKEditor
                 const rawHtml = editorInstance.getData();
 
-                // 2. DOMPurify ile HTML'i temizle
+                // 2. Sanitize the HTML with DOMPurify
                 const cleanHtml = DOMPurify.sanitize(rawHtml, {
-                    USE_PROFILES: { html: true }, // Standart HTML etiketlerine ve özelliklerine izin ver
-                    ALLOW_DATA_URIS: true      // 'data:image/...' gibi Base64 resim kaynaklarına izin ver
+                    USE_PROFILES: { html: true }, // Allow standard HTML tags and attributes
+                    ALLOW_DATA_URIS: true      // Allow Base64 image sources like 'data:image/...'
                 });
 
-                console.log("Temizlenmiş HTML sunucuya gönderiliyor.");
+                console.log("Sending sanitized HTML to the server.");
 
                 const hiddenInput = document.getElementById('icerik_govde');
                 if (hiddenInput) {
-                    // 3. Gizli alana ham veriyi değil, TEMİZLENMİŞ veriyi ata
+                    // 3. Assign the SANITIZED data, not the raw data, to the hidden field
                     hiddenInput.value = cleanHtml;
                 } else {
                     event.preventDefault();
@@ -131,7 +131,7 @@ const initializeEditorPage = () => {
             }
         };
 
-        // Formun 'submit' olayını sadece bir kere dinlemesi için kontrol
+        // Check to ensure the form's 'submit' event listener is attached only once
         if (!form.dataset.submitListenerAttached) {
             form.addEventListener('submit', handleFormSubmit);
             form.dataset.submitListenerAttached = 'true';
@@ -139,8 +139,6 @@ const initializeEditorPage = () => {
     }
 };
 
-// Ana fonksiyonumuzu 'turbo:load' olayına bağlıyoruz
-// Bu satır, sayfa her yüklendiğinde (tam yükleme veya Turbo ile) initializeEditorPage fonksiyonunu çalıştırır.
+// We are attaching our main function to the 'turbo:load' event
+// This line runs the initializeEditorPage function every time the page loads (full load or via Turbo).
 document.addEventListener('turbo:load', initializeEditorPage);
-
-

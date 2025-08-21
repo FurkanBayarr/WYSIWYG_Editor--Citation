@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\Icerik;
 use App\Form\IcerikType;
 use Doctrine\ORM\EntityManagerInterface;
-use HTMLPurifier; // Modern ve doğru 'use' ifadesi
+use HTMLPurifier;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -44,7 +44,7 @@ class IcerikController extends AbstractController
         }
 
         return $this->render('icerik/index.html.twig', [
-            'form' => $form->createView(), // .createView() kullanmak en iyi pratiktir
+            'form' => $form->createView(),
         ]);
     }
 

@@ -6,6 +6,8 @@ import './bootstrap.js';
  * which should already be in your base.html.twig.
  */
 import './styles/app.css';
+import './styles/citation/citation.css'
+import './styles/WYSIWYG_editor/WYSIWYG_editor.css';
 
 import './js/WYSIWYG_editor.js';
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');

@@ -12,7 +12,7 @@
 
 {% block body %}
 
-    {# === YENİ: FORM BAŞLANGICI === #}
+
     {{ form_start(form, {'attr': {'id': 'icerik-form'}}) }}
     {{ form_errors(form) }}
 
@@ -27,9 +27,9 @@
 
     {{ form_widget(form.govde) }}
 
-    <button type="submit" class="btn btn-primary" style="margin-top: 20px;">İçeriği Kaydet</button>
+    <button type="submit" class="btn btn-primary">İçeriği Kaydet</button>
 
-    {# === YENİ: FORM SONU === #}
+
     {{ form_end(form) }}
 
 {% endblock %}

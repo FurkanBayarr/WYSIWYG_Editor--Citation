@@ -28,7 +28,7 @@ class CitationGenerator
         ];
 
         $citations = [];
-        $dom = new \DOMDocument(); // XML kontrolü için bir kere oluşturuyoruz.
+        $dom = new \DOMDocument();
 
         foreach ($styles as $name => $cslFile) {
             $stylePath = $this->stylesPath . $cslFile . '.csl';
@@ -50,14 +50,11 @@ class CitationGenerator
                 $jsonData = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $processedData = json_decode($jsonData);
 
-                // 1. Kütüphaneden ham ve div'lerle bölünmüş çıktıyı al
+
                 $rawCitation = $citeProc->render([$processedData], 'bibliography');
 
-                // 2. strip_tags fonksiyonu ile <i> etiketi DIŞINDAKİ tüm HTML etiketlerini temizle.
-                // Bu, gereksiz <div>'leri kaldırır ama italikleri korur.
                 $cleanedCitation = strip_tags($rawCitation, '<i>');
 
-                // 3. Temizlenmiş ve tek satır halindeki çıktıyı diziye ata
                 $citations[$name] = $cleanedCitation;
 
 

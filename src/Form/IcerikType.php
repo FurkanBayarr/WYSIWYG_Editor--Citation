@@ -13,10 +13,8 @@ class IcerikType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            // 'govde' alanımız artık görünmez bir input olacak.
-            // CKEditor'den veriyi biz JS ile buraya aktaracağız.
             ->add('govde', HiddenType::class, [
-                // Bu alanın HTML'de görünmemesi için label'a gerek yok
+
                 'label' => false,
             ]);
     }
@@ -25,7 +23,7 @@ class IcerikType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Icerik::class,
-            // CSRF korumasını devre dışı bırakıyoruz
+
         ]);
     }
 }

@@ -30,7 +30,7 @@ class ArticleController extends AbstractController
             'page' => '1-15'
         ];
 
-        // Servisi kullanarak tüm atıfları al
+
         $citations = $citationGenerator->generateCitations($articleData);
 
         return $this->render('article/index.html.twig', [
